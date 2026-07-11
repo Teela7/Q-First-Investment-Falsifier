@@ -1,18 +1,3 @@
-# q-first-investment-falsifier 完整美化版（适配GitHub，加层级Emoji、分区标题、侧边标识、规范markdown排版）
-## 文件头部配置（yaml frontmatter 美化）
-```yaml
----
-name: q-first-investment-falsifier
-title: 🧪 Q型投资假设证伪分析工作流
-description: 面向二级市场研究的「先提问-证伪」投研分析框架，适用个股/赛道/产业链/海关进出口/财报/公告/行情/高频产业数据/投资逻辑压力测试
-tags: [投研框架, 证伪思维, 预期差, 基本面研究, 产业数据, 财报验证, 逻辑压力测试]
-trigger_keywords: 投资假设, 反证, 证伪, 推翻修正, 预期差, 景气度验证, 财报前, 海关数据, 产业数据, 科技股分析, 不看K线, 找不顺, 找漏洞, thesis, falsify, pressure-test, counterevidence, disconfirming evidence
-version: v1.0
-author: Market Research Lab
-repo_tag: investment-research-framework
----
-```
-
 # 🧪 Q-First Investment Falsifier｜投资假设证伪分析框架
 > 💡 核心定位：把零散市场、公司、产业数据转化为一套可证伪的投研推演流程
 > ⚠️ 重要声明：本工具仅为研究推理方法论，**不构成任何个性化投资建议**，不输出买卖操作、仓位、目标价、确定性结论
