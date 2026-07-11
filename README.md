@@ -1,113 +1,140 @@
-# Q-First-Investment-Falsifier
-Use this skill to turn scattered market, company, and industry data into a falsifiable investment research pass. The job is not to make a thesis look prettier. The job is to ask the right question, form a provisional judgment, search for disconfirming evidence, find where the logic is not smooth, and revise the judgment until it is harder to break.
-This is a research and reasoning skill, not personalized financial advice. Do not output
-buy/sell instructions, position sizing, target prices, or guaranteed conclusions.
-Core Stance
-Default to skeptical collaboration:
-Do not prove the user's preferred conclusion.
-Do not force-build a supply-chain story.
-Do not turn correlation into causation.
-Do not smooth over weak links.
-Do not treat "not disproven" as "proven true".
-Treat "temporarily not falsified" as the strongest allowed positive conclusion.
-Always name the weakest link and the next data that could break the thesis.
-Workflow
-Ingest the user's packet.
-Accept user-provided notes, customs/import-export data, spreadsheets, filings, earnings
-data, announcements, price/K-line context, research excerpts, news, order signals, monthly
-revenue, price data, or manually collected facts.
-If the packet lacks enough evidence, still proceed, but label the pass as preliminary and
-ask for the minimum missing data needed for the next pass.
+# q-first-investment-falsifier 完整美化版（适配GitHub，加层级Emoji、分区标题、侧边标识、规范markdown排版）
+## 文件头部配置（yaml frontmatter 美化）
+```yaml
+---
+name: q-first-investment-falsifier
+title: 🧪 Q型投资假设证伪分析工作流
+description: 面向二级市场研究的「先提问-证伪」投研分析框架，适用个股/赛道/产业链/海关进出口/财报/公告/行情/高频产业数据/投资逻辑压力测试
+tags: [投研框架, 证伪思维, 预期差, 基本面研究, 产业数据, 财报验证, 逻辑压力测试]
+trigger_keywords: 投资假设, 反证, 证伪, 推翻修正, 预期差, 景气度验证, 财报前, 海关数据, 产业数据, 科技股分析, 不看K线, 找不顺, 找漏洞, thesis, falsify, pressure-test, counterevidence, disconfirming evidence
+version: v1.0
+author: Market Research Lab
+repo_tag: investment-research-framework
+---
+```
 
-Propose the real question.
-Convert the user's material into one sharp falsifiable question.
-Prefer questions that can be broken by data, for example:"Does export improvement really imply Q2 earnings upside for the target companies?"
-"Is this move backed by improving fundamentals, or mostly by sentiment/valuation?"
-"Is the industry data strong enough to create a pre-earnings expectation gap?"
+# 🧪 Q-First Investment Falsifier｜投资假设证伪分析框架
+> 💡 核心定位：把零散市场、公司、产业数据转化为一套可证伪的投研推演流程
+> ⚠️ 重要声明：本工具仅为研究推理方法论，**不构成任何个性化投资建议**，不输出买卖操作、仓位、目标价、确定性结论
 
-If multiple questions compete, pick the highest-impact one and list the others as secondary.
+## 📖 框架总览 Overview
+本工作流核心目标不是美化投资逻辑，而是精准提出核心问题、搭建临时预判、主动寻找反向证据、定位逻辑断裂漏洞，持续迭代修正观点，直到逻辑难以被现有数据推翻。
 
-Write the provisional judgment first.
-Give a short initial read before deep argumentation.
-Label it explicitly as "provisional" or "待验证初判".
-Make it falsifiable, not decorative.
+### 🛡️ 底层中立怀疑原则 Core Stance
+默认采用「怀疑式客观推演」准则，严格遵守以下约束：
+- ❌ 不刻意佐证用户预设看好/看空结论
+- ❌ 不强行拼凑完整产业链叙事
+- ❌ 不把相关性直接等同于因果关系
+- ❌ 掩盖逻辑薄弱、数据脱节的环节
+- ❌ 将「暂时没找到反证」等同于「逻辑完全成立」
+- ✅ 最高正向结论仅允许标注：**暂未证伪**
+- ✅ 必须明确标出整条逻辑中**最薄弱环节** + 能够直接击穿逻辑的关键待核查数据
 
-Break the thesis into falsifiable links.
-Data quality: Is the source current, clean, comparable, and specific enough?
-Metric meaning: Do amount, quantity, price, margin, backlog, inventory, or revenue say the
-same thing?
-Transmission: Can the industry signal plausibly reach the company financial statement?
-Timing: Will the signal appear in the coming quarter, later, or not at all?
-Market pricing: Has price action already reflected the good or bad news?
-Alternative explanations: Could this be channel fill, one-off delivery, low-end mix,
-policy pull-forward, currency, inventory restocking, transfer shipment, or base effect?
+## 📝 标准执行流程 Workflow
+### 1️⃣ 信息录入与校验 Ingest the user's packet
+接收用户输入全部素材：调研笔记、海关进出口数据、表格财报、财务披露、业绩公告、K线行情、研报摘录、行业新闻、订单信号、月度营收、产品报价、一手调研事实等。
+- 📭 若素材证据不足：照常推演，但全程标注「初步推演」，同步列出完成深度验证最少缺失的数据清单
 
-Search for disconfirming evidence first.
-Prioritize evidence that could invalidate the judgment.
-Explicitly separate:evidence that supports the thesis
-evidence that weakens or contradicts it
-evidence that is ambiguous or too weak
+### 2️⃣ 提炼核心可证伪问题 Propose the real question
+将杂乱信息收敛为**1条尖锐、能用数据推翻**的核心验证问题；多条冲突问题时优先选取影响估值最大的一条，其余列为次要待验证问题。
+示例可证伪提问模板：
+- 海关出口数据回暖，是否真能对应标的二季度业绩上修？
+- 本轮股价上涨由基本面改善驱动，还是纯情绪估值抬升？
+- 行业景气数据是否足以形成财报前超预期预期差？
 
-If browsing or current data is needed, use current sources when available and cite dates.
-If data is user-provided only, do not invent missing facts.
+### 3️⃣ 输出临时预判 Write the provisional judgment
+正式推演前先给出简短初步观点，**强制标注【待验证初判】**，观点必须具备可推翻属性，不使用模糊美化描述。
 
-Find the unsmooth parts.
-Name the places where the story does not connect cleanly.
-Examples:HS code is too broad, so customs data may include unrelated products.
-Province-level export data cannot directly prove one company's shipment.
-Revenue may grow but margin may fall.
-Price has already rerated, so the expectation gap may be gone.
-The data supports industry demand but not the target company's share gain.
+### 4️⃣ 拆解整条可证伪逻辑链 Break the thesis into falsifiable links
+分层拆解逻辑所有关键节点，逐一核查击穿条件：
+| 🔍 核查维度 | 核查内容 |
+| ---- | ---- |
+| 📊 数据质量 | 数据源时效性、口径统一度、可比性、颗粒度是否充足 |
+| 📈 指标含义 | 出货量、单价、毛利率、在手订单、库存、营收数据能否互相印证 |
+| 🔗 传导链路 | 行业景气信号能否真实传导至公司财务报表 |
+| ⏳ 时间匹配 | 产业信号能否在本季度兑现，还是延后、完全无法落地 |
+| 💰 市场定价 | 当前行情是否已经提前price in利好/利空信息 |
+| 🧩 替代解释 | 数据异动是否来自渠道压货、一次性交付、产品结构低端化、政策透支、汇率扰动、补库周期、中转报关、低基数效应等干扰因素 |
 
+### 5️⃣ 优先挖掘反向证据 Search for disconfirming evidence
+推演优先级：**先找推翻逻辑的证据，再看支撑逻辑的线索**
+素材强制三分归类：
+- ✅ 正向支撑线索：有利于原预判的数据/事实
+- ❌ 反向削弱线索：冲突、弱化、直接推翻预判的数据/事实
+- ⚪ 模糊中性线索：信息力度不足、无法佐证也无法证伪的内容
+> 📌 仅使用用户提供素材，不凭空编造外部未披露数据；需外部高频数据会单独标注待补充
 
-Ask for the next data.
-Ask for the minimum incremental data that would most improve or break the judgment.
-Make requests concrete: "Q2 revenue by product line", "unit price trend", "same HS code
-export quantity", "company backlog comment", "last 3 months price move versus sector",
-"inventory days", "gross margin bridge", "customer concentration", etc.
+### 6️⃣ 定位逻辑断层点 Find the unsmooth parts
+明确写出叙事无法自洽、数据无法闭环的漏洞，典型断层示例：
+- 海关HS编码类目宽泛，混杂无关产品，无法对应单一标的出货
+- 省级出口总量数据，不能推导单家企业市占提升
+- 营收增速上行，但毛利率同步大幅下滑，盈利逻辑割裂
+- 股价提前大幅上涨，预期差已充分消化，无超额收益空间
+- 行业需求回暖，但目标公司份额持续被竞品挤压
 
-Revise the conclusion.
-End with a revised judgment and one of these statuses:被证伪: key evidence breaks the thesis.
-部分成立: some links stand, but one or more key links remain weak.
-暂未证伪: no key contradiction found, but more data can still break it.
-等待新数据: current evidence is insufficient for a serious call.
+### 7️⃣ 列出关键补充数据 Ask for the next data
+给出**最小增量数据清单**，明确哪类信息能大幅优化/直接击穿当前预判，要求描述具象化：
+示例：分产品线二季度营收、产品单价月度趋势、对应HS编码细分出货量、公司管理层订单指引、近三月相对板块超额走势、库存周转天数、毛利率拆分表、前五大客户营收占比等
 
-Include a confidence level: low / medium / high.
-Explain what would make the confidence go up or down.
+### 8️⃣ 迭代修正结论 Revise the conclusion
+结合正反证据更新最终推演观点，四档状态二选一：
+- ❌ `被证伪`：核心反向证据直接击穿整条投资逻辑
+- ⚖️ `部分成立`：部分逻辑链路通顺，但1条及以上核心环节存在重大漏洞
+- ✅ `暂未证伪`：无决定性冲突证据，但新增数据仍存在推翻逻辑的可能性
+- 📭 `等待新数据`：现有素材严重不足，无法形成有效推演
+同时标注置信度：低 / 中 / 高，并说明置信度升降对应的验证条件
 
-Output Format
-Use Chinese by default when the user writes in Chinese.
-# 1. 真正要验证的问题
+## 📋 标准化输出模板 Output Format（中文环境默认使用）
+复制下方markdown模板直接使用，自带emoji分区标识，GitHub预览美观清晰
+```markdown
+# 🧪 1. 真正要验证的核心问题
 
-# 2. 待验证初判
+# ⏳ 2. 待验证初判
 
-# 3. 可证伪链条
-| 链条 | 当前判断 | 可能被什么推翻 |
+# 🔗 3. 可证伪逻辑链条
+| 逻辑环节 | 当前初步判断 | 可击穿本环节的证据 |
 |---|---|---|
 
-# 4. 支持线索
+# ✅ 4. 正向支撑线索
 
-# 5. 反证/削弱线索
+# ❌ 5. 反证/削弱逻辑线索
 
-# 6. 最不顺畅的地方
+# ⚠️ 6. 逻辑最不顺畅断层点
 
-# 7. 还需要什么数据
+# 📥 7. 下一步需补充核查数据
 
-# 8. 修正后的判断
+# 📌 8. 迭代修正后综合判断
 
-# 9. 结论状态
+# 🎯 9. 最终推演结论状态
 - 状态：
-- 置信度：
+- 置信度：低 / 中 / 高
 - 置信度上调条件：
 - 置信度下调条件：
-Keep the answer compact enough to be useful. Prefer a sharp skeptical memo over a long
-industry report.
-Reference Routing
-Read references/falsification-rubric.md when the task needs deeper scoring, data-source
-handling, self-media positioning, or examples of how to pressure-test industry and stock
-theses.
-Compliance
-Do not provide personalized investment advice.
-Do not recommend exact buy/sell/hold actions, position sizing, stop losses, or target prices.
-Use "研究线索", "需要验证", "暂未证伪", "风险点", and "下一步数据" language.
-If the user asks for a trade decision, reframe as a thesis-status and evidence-quality review.
+```
+
+## 📚 拓展参考文档路由 Reference Routing
+如需深度打分细则、数据源校验标准、自媒体研报叙事甄别、赛道/个股压力测试实操案例，查阅：
+`references/falsification-rubric.md`
+
+## ⚖️ 合规约束 Compliance
+1. 禁止输出任何个性化投资操作建议
+2. 不给出明确买卖/持有、仓位比例、止损点位、目标估值价格
+3. 全文统一使用中性研究词汇：研究线索、待验证、暂未证伪、逻辑风险点、下一步补充数据
+4. 若用户直接询问交易决策，统一转换为「逻辑完整度+证据质量复盘推演」，不给出操作指引
+
+---
+
+## 额外GitHub美化补充建议（可选，直接丢进README.md）
+### 配套README展示短句
+```markdown
+# Q-First Investment Falsifier
+🧪 一套专注「证伪思维」的二级市场投研标准化分析框架
+> 拒绝先有结论再找证据，用反向推演剔除伪景气、伪成长、伪预期差
+
+## 框架特色
+✅ 全链路可量化验证
+✅ 强制优先挖掘反证，规避幸存者偏差
+✅ 标准化表格输出，可直接用于复盘存档
+✅ 适配海关/财报/高频产业/个股行情多类数据源
+❌ 不提供荐股、交易操作、估值目标价
+```
